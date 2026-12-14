@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Few-Shot Concept Grounding for Continual Robotic Sorting</title>
+  <style>
+    :root {
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg-subtle: #f9fafb;
+      --accent: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: #ffffff;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .authors {
+      font-size: 1.05rem;
+      margin: 0 0 4px;
+    }
+
+    .affiliation {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #111827;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+    }
+
+    .btn.secondary {
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #d1d5db;
+    }
+
+    .btn.secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .teaser {
+      margin: 28px 0 36px;
+      text-align: center;
+    }
+
+    .teaser video {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #000000;
+    }
+
+    .caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    section {
+      margin-top: 38px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin: 0 0 16px;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin: 22px 0 8px;
+      color: #111827;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .pipeline-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.94rem;
+      margin: 18px 0;
+    }
+
+    .pipeline-box ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    figure {
+      margin: 24px 0;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+    }
+
+    code {
+      background: #f3f4f6;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+
+    <!-- HEADER -->
+    <header>
+      <h1>Interactive Few-Shot Concept Grounding for Continual Robotic Sorting</h1>
+      <p class="authors"><strong>Sunday Ikechukwu</strong></p>
+      <p class="affiliation">Independent Research &amp; Development</p>
+      <div class="links">
+        <a class="btn" href="https://github.com/sunday-ikechukwu/interactive-few-shot-robotic-sorting" target="_blank" rel="noopener">Code (GitHub)</a>
+        <a class="btn secondary" href="#demo-video">Demo Video</a>
+        <a class="btn secondary" href="#results">Results &amp; Discussion</a>
+        <a class="btn secondary" href="https://github.com/sunday-ikechukwu/interactive-few-shot-robotic-sorting/blob/main/evaluation/EVALUATION_REPORT.md" target="_blank" rel="noopener">Evaluation Report</a>
+      </div>
+    </header>
+
+    <!-- VIDEO TEASER -->
+    <section class="teaser" id="demo-video">
+      <video controls playsinline preload="metadata" poster="images/demo_thumbnail.png">
+        <source src="video/demo.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video. You can view the code and evaluation on GitHub.
+      </video>
+      <p class="caption">
+        <strong>System Walkthrough:</strong> Three-panel execution environment combining a real-world webcam perception stream (right), a 7-DOF Franka Emika Panda sorting workstation in PyBullet (left), and a VS Code terminal interface (bottom) for human-in-the-loop supervision and system feedback. Novel objects are learned from a 3-shot teaching burst, uncertain observations trigger offline speech-based clarification, and previously unseen items can be assigned to bins through terminal interaction. Learned categories are stored in continual memory, enabling subsequent autonomous recognition and deterministic pick-and-place sorting.
+      </p>
+    </section>
+
+    <!-- ABSTRACT -->
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p>
+        Non-expert users in domestic or small-scale workspaces cannot retrain deep neural networks
+        whenever a new object appears, yet passive classifiers fail silently when faced with
+        unfamiliar viewpoints or visually similar items. This project presents an
+        <strong>Interactive Continual Concept-Grounding Framework</strong> engineered to run
+        completely offline on consumer CPU hardware (Intel Core i5-6200U, 8 GB RAM, no dedicated GPU).
+        We combine frozen self-supervised <strong>DINOv2-small</strong> embeddings with an isolated
+        episodic centroid memory that was inspired by Centroid-Based Concept Learning (Ayub et al.), and an
+        active dual-threshold uncertainty policy. When classification confidence is high, a simulated
+        7-DOF Franka Panda arm autonomously sorts the item in PyBullet; when confidence is ambiguous
+        or out-of-distribution, the robot initiates low-latency offline voice dialogue to query the
+        human teacher and updates its memory online without catastrophic forgetting.
+      </p>
+    </section>
+
+    <!-- BRIEF SYSTEM OVERVIEW -->
+    <section id="method">
+      <h2>System Overview</h2>
+      <div class="pipeline-box">
+        <strong>Closed-Loop Pipeline (On-Demand Edge Execution):</strong>
+        <ul>
+          <li><strong>Perception &amp; Target ROI (<code>perception.py</code>):</strong> Streams webcam frames at negligible idle CPU usage; pressing <code>SPACE</code> crops a centered 280&times;280 BGR&rarr;RGB patch.</li>
+          <li><strong>Frozen Vision Backbone (<code>feature_extractor.py</code>):</strong> Extracts a 384-D vector via <code>dinov2_vits14</code> on CPU and L2-normalizes it onto the unit hypersphere so cosine similarity reduces to a dot product.</li>
+          <li><strong>Dual-Threshold &amp; Margin Policy (<code>continual_memory.py</code>):</strong> Routes objects into <code>NOVEL</code> (<em>s</em><sub>1</sub> &lt; 0.45), <code>AMBIGUOUS</code> (0.45 &le; <em>s</em><sub>1</sub> &lt; 0.72 or top-2 margin <em>s</em><sub>1</sub> &minus; <em>s</em><sub>2</sub> &lt; 0.10), or <code>CONFIDENT</code> (<em>s</em><sub>1</sub> &ge; 0.72 and clear margin).</li>
+          <li><strong>HRI &amp; Tabletop Simulation (<code>hri_interface.py</code>, <code>simulation.py</code>):</strong> Speaks queries asynchronously via Windows SAPI5 and executes 6-phase waypoint-interpolated IK pick-and-place in PyBullet.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RESULTS & DISCUSSION -->
+    <section id="results">
+      <h2>Results &amp; Discussion</h2>
+
+      <figure>
+        <img src="images/benchmark_metrics.png" alt="Three-panel evaluation figure showing 1-shot vs 3-shot tilt similarity, continual retention curve, and edge CPU latency profile." />
+        <figcaption class="caption">
+          <strong>Figure 1.</strong> (A) Empirical cosine similarity across 5 handheld tilt trials of a
+          physical <em>Mug</em> under 1-shot vs. 3-shot enrollment. (B) Continual learning retention across
+          6 sequential classes (isolated centroids vs. an illustrative fine-tuning decay baseline).
+          (C) Edge execution latency profile on an Intel Core i5-6200U (log scale).
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Metric / Observation</th>
+            <th>Baseline / Initial Behavior</th>
+            <th>Final System Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Handheld Tilt Similarity (<em>Mug</em>, 5 trials)</strong></td>
+            <td>1-Shot (<em>N</em>=1): 0.7802 &plusmn; 0.0884 (40% ambiguous)</td>
+            <td><strong>3-Shot Burst (<em>N</em>=3): 0.8229 &plusmn; 0.0522 (0% ambiguous)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>45&deg; Rotation Edge Case (Trial #5)</strong></td>
+            <td>1-Shot: 0.6718 (<code>AMBIGUOUS</code>)</td>
+            <td><strong>3-Shot Burst: 0.8342 (<code>CONFIDENT</code>, +0.1624 lift)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Out-of-Distribution Separation (<em>Hair Cream</em> vs. <em>Mug</em>)</strong></td>
+            <td>Novel threshold: &tau;<sub>low</sub> = 0.45</td>
+            <td><strong>0.3675 &plusmn; 0.0681 (cleanly rejected as <code>NOVEL</code>)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>CPU Inference Latency (Intel Core i5-6200U)</strong></td>
+            <td>Cold-start forward pass: 482.2 ms</td>
+            <td><strong>Steady-state: 290.3 &plusmn; 29.6 ms</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Continual Retention (6 sequential tasks, simulated)</strong></td>
+            <td>Sequential fine-tuning decay baseline</td>
+            <td><strong>100% retention (zero catastrophic forgetting)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>1. Handheld Robustness: View Variance &amp; Hand Occlusion</h3>
+      <p>
+        In early single-shot webcam tests (<code>&tau;<sub>high</sub> = 0.80</code>), slight tilts of
+        a handheld item repeatedly dropped similarity into the 0.64&ndash;0.78 range, triggering
+        frequent prompts. Even after calibrating thresholds to real handheld variance
+        (<code>&tau;<sub>high</sub> = 0.72</code>, <code>&tau;<sub>low</sub> = 0.45</code>), a single
+        snapshot left 2 out of 5 live <em>Mug</em> trials in the ambiguity zone (0.7191 held closer;
+        0.6718 rotated 45&deg;). A rapid <strong>3-Shot Teaching Burst</strong> (front, slight tilt,
+        top/side) eliminates false ambiguities across all 5 trials and cuts score spread nearly in half
+        (&sigma; from 0.0884 to 0.0522). Because objects are held directly in front of the webcam,
+        fingers also enter the cropped ROI; pairing an edge-grasp presentation protocol with DINOv2's
+        patch representations and multi-shot averaging prevents hand variance from dominating, even
+        when the object's bottom edge is partially cropped.
+      </p>
+
+      <h3>2. Live Continual Retention &amp; Cross-Instance Generalization</h3>
+      <p>
+        During end-to-end video evaluation, we grounded a <em>red mug</em>, then sequentially taught
+        and sorted two unrelated objects (<em>roll-on</em> and <em>matches-box</em>), and finally
+        re-presented the original <em>red mug</em> which the system still sorted confidently,
+        demonstrating zero catastrophic forgetting in a live multi-object session. When presented with
+        an unseen <em>white mug</em> held upright, the system still matched it to the mug centroid and
+        sorted it to the mug bin, showing that frozen DINOv2 embeddings capture structural geometry
+        beyond raw color. However, tilting the white mug combined two simultaneous shifts (unseen color
+        and viewpoint change), prompting <code>AMBIGUOUS</code> twice rather than risking a blind sort.
+      </p>
+
+      <h3>3. Edge Deployment &amp; Simulation Engineering</h3>
+      <ul>
+        <li><strong>On-Demand Inference over 30 FPS Streaming:</strong> Triggering DINOv2 only on <code>SPACE</code> keeps idle CPU load minimal and holds steady-state inference at 290.3 &plusmn; 29.6 ms on a dual-core laptop.</li>
+        <li><strong>Resilient Offline Voice Queue:</strong> Reusing one <code>pyttsx3</code> SAPI5 instance inside a thread silently muted utterances after the first sentence on Windows due to COM event-pump closure; reinitializing the SAPI5 handle per queued utterance kept speech reliable without freezing OpenCV.</li>
+        <li><strong>Collision-Free Bin Clearance in PyBullet:</strong> Adding Euclidean convergence checks (<code>&lt; 1.5 cm</code>), constraint-assisted grasping, and a post-drop vertical retract (<code>RETRACT_HEIGHT = 0.30 m</code>) eliminated mid-air closes and bin-rim collisions on diagonal return paths.</li>
+      </ul>
+
+      <h3>4. Limitations &amp; Future Work</h3>
+      <p>
+        As highlighted by the tilted <em>white mug</em> trials, single visual centroids bound to one
+        taught instance remain sensitive to compound shifts in color and pose. A promising next step
+        is pairing this fast offline centroid memory with a Vision-Language Model (VLM) triggered only
+        on <code>AMBIGUOUS</code> or <code>NOVEL</code> events to provide semantic category reasoning
+        without sacrificing low-latency edge execution.
+      </p>
+    </section>
+
+    <footer>
+      Interactive Few-Shot Concept Grounding for Continual Robotic Sorting &middot; Sunday Ikechukwu
+    </footer>
+
+  </main>
+</body>
+</html>
